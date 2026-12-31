@@ -1,0 +1,401 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+/* ---------- SiteHeader ---------- */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 12px 48px;
+  color: $color-white;
+}
+
+.site-header-logo {
+  height: 42px;
+  width: auto;
+}
+
+.site-header-menu {
+  display: flex;
+  gap: 20px;
+}
+
+.site-header-link {
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 2px;
+  @include focus-visible;
+
+  &:hover {
+    color: $color-yellow;
+  }
+}
+
+.site-header-reserve {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: $color-yellow;
+  color: $color-night;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  box-shadow: $shadow-float;
+  @include focus-visible;
+
+  &:hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: $color-night;
+  color: $color-white;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(0, 12, 44, 0.82) 0%, rgba(0, 12, 44, 0.45) 55%, rgba(0, 12, 44, 0.25) 100%),
+      linear-gradient(0deg, rgba(0, 12, 44, 0.75), transparent 45%);
+  }
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  @include container;
+  padding: 140px clamp(24px, 8vw, 104px) 56px;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.85fr);
+  align-items: center;
+  gap: 48px;
+  perspective: 1700px;
+}
+
+.hero-title {
+  font-size: clamp(40px, 4.5vw, 56px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+
+  span {
+    display: block;
+  }
+}
+
+.hero-title-accent {
+  color: $color-yellow;
+}
+
+.hero-subtitle {
+  margin-top: 20px;
+  font-size: clamp(17px, 2vw, 21px);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- MapPreview ---------- */
+.map-preview {
+  position: relative;
+  min-height: 300px;
+  max-height: 300px;
+  border-radius: $radius-panel;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: 3px solid $color-yellow;
+  background:
+    linear-gradient(160deg, rgba(0, 12, 44, 0.12), rgba(0, 12, 44, 0.32)),
+    url('../assets/images/map-background.webp') center / cover no-repeat,
+    $color-night;
+  box-shadow: -34px 42px 64px rgba(0, 12, 44, 0.5);
+  transform: rotateY(-43deg) rotateX(4deg) rotateZ(-1.5deg);
+  transform-origin: center;
+  overflow: hidden;
+}
+
+.map-preview-query {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(0, 16, 48, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+}
+
+.map-preview-query-icon::before {
+  content: '⌕';
+  color: $color-yellow;
+  font-size: 16px;
+}
+
+.map-preview-route {
+  position: absolute;
+  left: 12%;
+  right: 16%;
+  top: 62%;
+  height: 80px;
+  border-top: 5px dotted $color-yellow;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 6px rgba(255, 196, 0, 0.75));
+  transform: rotate(-14deg);
+}
+
+.map-preview-pin {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: linear-gradient(135deg, #ffd23e, $color-yellow 55%, #f0a500);
+  box-shadow:
+    16px 20px 20px rgba(0, 0, 0, 0.55),
+    7px 9px 12px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.map-preview-pin-mark {
+  transform: rotate(45deg);
+  width: 20px;
+  height: 20px;
+  color: transparent;
+  font-size: 0;
+  background: url('../assets/icon/handyparking-simbolo.svg') center / contain no-repeat;
+}
+
+.map-preview-pin-marker {
+  transform: rotate(45deg);
+  width: 20px;
+  height: 20px;
+  background: url('../assets/icon/handyparking-simbolo-branco.svg') center / contain no-repeat;
+}
+
+.map-preview-pin-a { left: 18%; top: 38%; }
+.map-preview-pin-b { left: 46%; top: 58%; }
+.map-preview-pin-c { left: 68%; top: 30%; }
+.map-preview-pin-d { left: 82%; top: 52%; }
+
+.map-preview-pin-destination {
+  right: 8%;
+  top: 22%;
+  background: linear-gradient(135deg, #a52a3a, $color-wine 60%, #5c1420);
+}
+
+.map-preview-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 7px;
+}
+
+.map-preview-zoom-button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  color: $color-navy;
+  font-size: 18px;
+  font-weight: 700;
+  @include focus-visible;
+}
+
+.map-preview-zoom-in .map-preview-zoom-icon::before { content: '+'; }
+.map-preview-zoom-out .map-preview-zoom-icon::before { content: '−'; }
+
+/* ---------- HeroSearch ---------- */
+.hero-search {
+  display: block;
+  margin-top: 44px;
+}
+
+.hero-search-form {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  max-width: 800px;
+  padding: 6px 10px 6px 18px;
+  border-radius: $radius-panel;
+  border: 1px solid rgba(6, 42, 77, 0.08);
+  background: $color-white;
+  box-shadow: $shadow-float;
+}
+
+.hero-search-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 1px 18px;
+
+  & + & {
+    border-left: 1px solid rgba(6, 42, 77, 0.14);
+  }
+}
+
+.hero-search-field-destination {
+  flex: 1.5;
+  padding-left: 0;
+}
+
+.hero-search-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: $color-navy;
+}
+
+.hero-search-field-body {
+  display: grid;
+  flex: 1;
+}
+
+.hero-search-label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $color-navy;
+}
+
+.hero-search-input {
+  border: 0;
+  background: transparent;
+  color: $color-navy;
+  font-size: 13px;
+  line-height: 1.35;
+  padding: 0;
+  outline: none;
+  width: 100%;
+
+  &::placeholder {
+    color: $color-text-muted;
+    opacity: 1;
+  }
+
+}
+
+.hero-search-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: $color-yellow;
+  color: $color-night;
+  font-size: 14px;
+  font-weight: 700;
+  margin-left: 14px;
+  padding: 0 24px;
+  min-height: 36px;
+  @include focus-visible;
+
+  &:hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* ---------- TrustBadges ---------- */
+.trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+  margin-top: 22px;
+}
+
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.trust-badge-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 196, 0, 0.7);
+  color: $color-yellow;
+  font-size: 13px;
+}
+
+.trust-badge-icon-verified::before { content: '✓'; }
+.trust-badge-icon-instant::before { content: '⚡'; }
+.trust-badge-icon-secure::before { content: '🔒'; font-size: 11px; }
+
+/* ---------- Responsivo básico (LP.9 refina) ---------- */
+@media (max-width: 960px) {
+  .site-header {
+    padding: 16px 20px;
+  }
+
+  .site-header-menu {
+    display: none;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-preview {
+    min-height: 260px;
+    transform: none;
+  }
+
+  .hero-search-form {
+    flex-direction: column;
+  }
+
+  .hero-search-field + .hero-search-field {
+    border-left: 0;
+    border-top: 1px solid rgba(6, 42, 77, 0.14);
+  }
+
+  .hero-search-submit {
+    justify-content: center;
+    margin-left: 0;
+  }
+}
