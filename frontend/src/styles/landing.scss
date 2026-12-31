@@ -913,6 +913,72 @@
 .featured-lot-price strong { font-size: 20px; color: $color-navy; }
 .featured-lot-button { padding: 9px 18px; border: 0; border-radius: 999px; background: $color-yellow; color: $color-navy; font-size: 13px; font-weight: 800; cursor: pointer; }
 
+/* ---------- LP.5 Benefícios + Sobre nós ---------- */
+.benefits-about { background: #f4f8fc; color: $color-navy; }
+.benefits-about-content { @include container; padding: 36px 0 44px; zoom: 0.88; }
+.benefits-kicker { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: $color-route; }
+.benefits-title { margin: 0 0 28px; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.1; }
+.benefits-title span { color: $color-route; }
+.benefits-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.benefit-card { padding: 20px 18px; border: 1px solid rgba(6,42,77,0.08); border-radius: $radius-card; background: $color-white; box-shadow: $shadow-card; }
+.benefit-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 10px; background: rgba(255,196,0,0.16); }
+.benefit-icon svg { width: 24px; height: 24px; fill: none; stroke: $color-navy; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.benefit-card h3 { margin: 0 0 6px; font-size: 16px; }
+.benefit-card p { margin: 0; font-size: 13px; line-height: 1.55; color: $color-text-muted; }
+.about-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 36px; align-items: center; margin-top: 44px; }
+.about-media { overflow: hidden; border-radius: $radius-card; box-shadow: $shadow-card; }
+.about-media img { width: 100%; height: 260px; object-fit: cover; display: block; }
+.about-title { margin: 0 0 12px; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; }
+.about-title span { color: $color-route; }
+.about-description { margin: 0 0 22px; font-size: 14px; line-height: 1.65; color: $color-text-muted; }
+.about-stats { display: flex; gap: 32px; }
+.about-stat { display: grid; gap: 2px; }
+.about-stat strong { font-size: 24px; color: $color-navy; }
+.about-stat span { font-size: 12px; color: $color-text-muted; }
+
+/* LP.5 refeita conforme V_Final_1.0 */
+.benefits-about { background: $color-white; }
+.benefits-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-bottom: 40px; border-bottom: 1px solid rgba(6,42,77,0.08); }
+.benefit-item { text-align: center; }
+.benefit-item .benefit-icon { width: 56px; height: 56px; margin: 0 auto 14px; border: 1.5px solid $color-navy; border-radius: 50%; background: transparent; }
+.benefit-item .benefit-icon svg { width: 26px; height: 26px; }
+.benefit-item h3 { margin: 0 0 5px; font-size: 16px; }
+.benefit-item p { margin: 0 auto; max-width: 200px; font-size: 13px; line-height: 1.5; color: $color-text-muted; }
+.about-block { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; margin-top: 44px; }
+.about-collage { display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: 170px 130px; gap: 14px; }
+.about-photo { width: 100%; height: 100%; object-fit: cover; border-radius: $radius-card; display: block; }
+.about-photo-tall { grid-row: span 2; }
+.about-kicker { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #d9a400; }
+.about-title { font-size: clamp(26px, 2.8vw, 36px); }
+.about-title span { color: $color-yellow; }
+.about-features { display: flex; gap: 36px; margin-bottom: 26px; }
+.about-feature { display: flex; align-items: center; gap: 12px; }
+.about-feature strong { font-size: 14px; line-height: 1.35; }
+.about-feature-icon { display: grid; place-items: center; width: 40px; height: 40px; }
+.about-feature-icon svg { width: 30px; height: 30px; fill: none; stroke: $color-yellow; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.about-button { display: inline-block; padding: 11px 22px; border-radius: 999px; background: $color-yellow; color: $color-navy; font-size: 14px; font-weight: 800; text-decoration: none; }
+
+/* ---------- LP.6 Card amarelo do dono ---------- */
+.owner-card-section { background: $color-white; }
+.owner-card-content { @include container; padding: 20px 0 56px; zoom: 0.88; }
+.owner-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 36px; align-items: center; padding: 24px 44px; border-radius: 24px; background: $color-yellow; color: $color-navy; }
+.owner-card-title { margin: 0 0 10px; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.12; }
+.owner-card-description { margin: 0 0 22px; font-size: 15px; line-height: 1.55; }
+.owner-card-button { display: inline-block; padding: 11px 22px; border-radius: 999px; background: $color-navy; color: $color-white; font-size: 14px; font-weight: 700; text-decoration: none; }
+.owner-card-media { position: relative; }
+.owner-card-media > img { width: 100%; height: 180px; object-fit: cover; border-radius: $radius-card; display: block; }
+.owner-dashboard { position: absolute; top: 50%; right: 22px; transform: translateY(-50%); width: 190px; padding: 14px 16px; border-radius: 14px; background: $color-white; box-shadow: $shadow-float; }
+.owner-dashboard-header { display: flex; align-items: end; justify-content: space-between; font-size: 11px; font-weight: 700; color: $color-text-muted; }
+.owner-dashboard-bars { display: flex; align-items: end; gap: 3px; }
+.owner-dashboard-bars i { width: 6px; border-radius: 2px; background: $color-yellow; }
+.owner-dashboard-bars i:nth-child(1) { height: 10px; }
+.owner-dashboard-bars i:nth-child(2) { height: 16px; }
+.owner-dashboard-bars i:nth-child(3) { height: 13px; }
+.owner-dashboard-bars i:nth-child(4) { height: 20px; }
+.owner-dashboard-number { display: block; margin: 4px 0 10px; font-size: 30px; line-height: 1; }
+.owner-dashboard-row { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(6,42,77,0.08); font-size: 12px; color: $color-text-muted; }
+.owner-dashboard-row strong { color: $color-navy; }
+
 /* ---------- Responsivo básico (LP.9 refina) ---------- */
 @media (max-width: 960px) {
   .site-header {
@@ -983,6 +1049,19 @@
 
   .featured-lots-grid {
     grid-template-columns: 1fr;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-block {
+    grid-template-columns: 1fr;
+  }
+
+  .owner-card {
+    grid-template-columns: 1fr;
+    padding: 28px 24px;
   }
 
   .reservation-card {

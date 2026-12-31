@@ -1,6 +1,8 @@
 import { ArrivedGuide } from './components/ArrivedGuide/index.ts'
+import { BenefitsAbout } from './components/BenefitsAbout/index.ts'
 import { FeaturedLots } from './components/FeaturedLots/index.ts'
 import { Hero } from './components/Hero/index.ts'
+import { OwnerCard } from './components/OwnerCard/index.ts'
 import { HowItWorks } from './components/HowItWorks/index.ts'
 import { SiteHeader } from './components/SiteHeader/index.ts'
 import heroImage from './assets/images/hero-parking.jpg'
@@ -15,6 +17,8 @@ function App() {
         <HowItWorks />
         <ArrivedGuide />
         <FeaturedLots />
+        <BenefitsAbout />
+        <OwnerCard />
       </main>
     </>
   )
