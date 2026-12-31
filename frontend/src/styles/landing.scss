@@ -889,6 +889,30 @@
 
 .arrived-guide-panel { zoom: 0.88; box-shadow: 0 0 90px 18px rgba(190,225,255,0.07), 0 0 40px 6px rgba(220,240,255,0.05), inset 0 1px 0 rgba(255,255,255,0.18); }
 
+/* ---------- LP.4 Estacionamentos em destaque ---------- */
+.featured-lots { background: $color-white; color: $color-navy; }
+.featured-lots-content { @include container; padding: 64px 0 72px; zoom: 0.88; }
+.featured-lots-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.featured-lots-kicker { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: $color-route; }
+.featured-lots-title { margin: 0; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.1; }
+.featured-lots-title span { color: $color-route; }
+.featured-lots-link { font-size: 14px; font-weight: 700; color: $color-navy; text-decoration: none; white-space: nowrap; }
+.featured-lots-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.featured-lot-card { overflow: hidden; border: 1px solid rgba(6,42,77,0.1); border-radius: $radius-card; background: $color-white; box-shadow: $shadow-card; }
+.featured-lot-media { position: relative; height: 150px; }
+.featured-lot-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.featured-lot-tag { position: absolute; top: 12px; left: 12px; padding: 5px 10px; border-radius: 999px; background: $color-yellow; color: $color-navy; font-size: 11px; font-weight: 800; }
+.featured-lot-body { padding: 16px 18px 18px; }
+.featured-lot-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.featured-lot-heading h3 { margin: 0; font-size: 17px; }
+.featured-lot-rating { font-size: 13px; font-weight: 800; color: $color-navy; white-space: nowrap; }
+.featured-lot-address { margin: 6px 0 2px; font-size: 13px; color: $color-text-muted; }
+.featured-lot-distance { margin: 0; font-size: 12px; color: $color-route; font-weight: 600; }
+.featured-lot-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.featured-lot-price { margin: 0; font-size: 13px; color: $color-text-muted; }
+.featured-lot-price strong { font-size: 20px; color: $color-navy; }
+.featured-lot-button { padding: 9px 18px; border: 0; border-radius: 999px; background: $color-yellow; color: $color-navy; font-size: 13px; font-weight: 800; cursor: pointer; }
+
 /* ---------- Responsivo básico (LP.9 refina) ---------- */
 @media (max-width: 960px) {
   .site-header {
@@ -955,6 +979,10 @@
   .arrived-guide-panel {
     grid-template-columns: 1fr;
     padding: 24px;
+  }
+
+  .featured-lots-grid {
+    grid-template-columns: 1fr;
   }
 
   .reservation-card {

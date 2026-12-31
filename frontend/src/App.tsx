@@ -1,4 +1,5 @@
 import { ArrivedGuide } from './components/ArrivedGuide/index.ts'
+import { FeaturedLots } from './components/FeaturedLots/index.ts'
 import { Hero } from './components/Hero/index.ts'
 import { HowItWorks } from './components/HowItWorks/index.ts'
 import { SiteHeader } from './components/SiteHeader/index.ts'
@@ -13,6 +14,7 @@ function App() {
         <Hero imageSrc={heroImage} />
         <HowItWorks />
         <ArrivedGuide />
+        <FeaturedLots />
       </main>
     </>
   )
