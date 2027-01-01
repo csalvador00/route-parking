@@ -5,6 +5,7 @@ import { Hero } from './components/Hero/index.ts'
 import { FinalMap } from './components/FinalMap/index.ts'
 import { OwnerCard } from './components/OwnerCard/index.ts'
 import { HowItWorks } from './components/HowItWorks/index.ts'
+import { SiteFooter } from './components/SiteFooter/index.ts'
 import { SiteHeader } from './components/SiteHeader/index.ts'
 import heroImage from './assets/images/hero-parking.jpg'
 import logoWhite from './assets/icon/handyparking-horizontal-branco-transparente.svg'
@@ -22,6 +23,7 @@ function App() {
         <OwnerCard />
         <FinalMap />
       </main>
+      <SiteFooter />
     </>
   )
 }
