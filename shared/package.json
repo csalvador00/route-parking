@@ -1,0 +1,1 @@
+{"name":"shared","private":true,"scripts":{"check":"node check.ts && node check-parking-lot-form.ts"},"type":"module","version":"0.0.0"}

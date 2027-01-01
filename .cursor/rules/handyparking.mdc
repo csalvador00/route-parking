@@ -1,0 +1,94 @@
+---
+description: HandyParking — contexto, stack, regras de negócio e convenções do projeto
+globs:
+alwaysApply: true
+---
+
+# HandyParking — contexto do projeto
+
+## O que é
+
+Sistema para cadastro de estacionamentos e reserva de vagas. Motoristas encontram vagas, reservam, chegam em até 25 minutos e entram por QR Code; ao chegar, o sistema cria a rota interna até a vaga. Donos cadastram estacionamentos, níveis e vagas em editor 2D/2.5D, com vista 3D apenas para visualização.
+
+Repositório: `csalvador00/route-parking` — pasta local `C:\Projects\handyparking`.
+
+## Stack
+
+- Front-end: TypeScript + React + SASS + HTML5 (Vite, template react-ts, em `frontend/`)
+- Editor 2D/2.5D e vista 3D de visualização: Three.js
+- Back-end/API: Node.js + Express + TypeScript (ainda não iniciado)
+- Banco previsto: PostgreSQL (ORM ainda não definido)
+- Código compartilhado front/back em `shared/` (modelo, seed, validações, provas)
+
+## Estrutura atual do repositório
+
+```text
+handyparking/
+├── frontend/          # Vite + React + TypeScript (sass já no package.json)
+├── shared/            # model.ts, seed.ts, validate.ts, check.ts,
+│                      # parking-lot-form.ts, check-parking-lot-form.ts
+├── assets/icon/       # kit do logo aprovado (SVG, PNG, favicons)
+├── docs/              # backlog, especificação do editor, planos
+└── CLAUDE.md          # contexto resumido (este arquivo é o equivalente p/ Cursor)
+```
+
+Front-end segue esta estrutura:
+
+```text
+src/
+├── styles/            # camada SASS abstrata, sem CSS compilado
+│   ├── _tokens.scss   # cores, espaçamentos, tipografia, raios
+│   ├── _mixins.scss   # media queries, foco, truncamento
+│   └── _index.scss    # reexporta tudo via @forward
+├── components/        # pasta por componente: .tsx + .module.scss + index.ts
+│                      # (Dialog usa Radix Primitives + SASS)
+└── main.tsx           # importa um único reset.scss global
+```
+
+## Estado do projeto (2026-12-29)
+
+- **0.1 e 0.2 concluídas**: modelo de dados em `shared/model.ts` com seed de 10 estacionamentos fictícios (12 níveis, 148 vagas) e prova em `shared/check.ts` aprovada.
+- **1.1 em andamento**: validação do formulário de dados do estacionamento pronta em `shared/parking-lot-form.ts` (inclui `ownerName`, `cnpj` com dígito verificador, máscaras `formatCnpj`/`formatZipCode`). A tela/layout do formulário ainda será criada pelo dono do projeto — não inventar layout sem pedido.
+- Backlog da primeira versão e ordem de execução: `docs/handyparking-backlog-primeira-versao.md`. Especificação do editor: `docs/especificacao-editor-3d.md`. Não duplicar o backlog aqui; consultar lá.
+- Landing page: layout aprovado no Figma ("HandyParking · Página inicial — V_Final_1.0", https://www.figma.com/design/cMtl9yJHBjzsH2vywe11p3/Untitled?node-id=103-2). Tarefas LP.1–LP.9 no backlog/Kanban.
+
+## Escopo inicial — sem IA
+
+O HandyParking **não é, inicialmente, um MVP de IA**. A primeira versão valida: cadastrar estacionamentos, montar níveis e vagas, buscar vagas, reservar, entrar com QR Code e seguir a rota interna até a vaga.
+
+- Busca e cadastro tradicionais: formulários, filtros e regras determinísticas.
+- Nenhuma funcionalidade de IA entra sem decisão explícita do Cleberson. Único uso previsto no futuro: chatbot de suporte.
+- IA nunca decide sozinha (publicar cadastro, reembolso/cancelamento, liberar entrada, preço dinâmico), nunca inventa dado que faltou e dados pessoais não vão a provedor externo (LGPD).
+- Upload da planta só em PDF/PNG no início (DWG fora do escopo).
+- Editor inicialmente 2D/2.5D; 3D completo só para visualização.
+
+## Regras de negócio já decididas
+
+- **Código da vaga** com prefixo de nível definido pelo dono no cadastro de cada nível (`codePrefix`, ex.: `T`, `1`, `G1`) — ex.: vaga `2-A01`.
+- **Várias entradas**: um estacionamento pode ter várias entradas; a rota interna começa na entrada onde o QR Code foi validado. A reserva guarda essa entrada em `entryNodeId` (obrigatório no check-in). Toda vaga precisa ser alcançável a partir de todas as entradas.
+- **Modelo 2D em metros**: posição, rotação e tamanho guardados em 2D alimentam o editor 2.5D e a vista 3D. Entidades: `ParkingLot`, `Level`, `ParkingSpot`, `Element`, `CirculationNode`, `CirculationEdge`, `Reservation` (grafo de circulação gerado pelas ferramentas do editor viabiliza a rota).
+- **Pagamento**: `Reservation.paymentStatus: 'pending' | 'paid' | 'refunded'`. Preços em centavos.
+- **Latitude/longitude**: opcionais no rascunho do cadastro, obrigatórias só para publicar (barreira em `publishErrors`).
+- Formulário válido gera apenas **rascunho** — nada nasce publicado; publicação é ação explícita do dono.
+- Validação compartilhada entre front-end e back-end (mesma função em `shared/`); nunca confiar só na interface.
+
+## Design system
+
+- Azul-marinho `#062A4D` (principal), azul-noite `#000C2C` (fundos escuros/rodapé), amarelo Handy `#FFC400` (CTA e rotas, só ações principais), azul de rota `#0B7FD4` (links, mapas, ícones ativos), branco `#FFFFFF`, cinza texto `#5A6B7C`, vermelho vinho `#7A1F2B` (só selos de urgência e pin do destino).
+- Tipografia sans-serif (Inter/Montserrat); H1 bold 56px, H2 bold 32–40px, body 14–16px; contraste AA sobre azul-marinho.
+- Botões pill: primário amarelo, secundário azul-marinho, fantasma com borda, warning vermelho vinho (excluir).
+- Campos glass escuros sobre fundo escuro, altura 56px, radius 12px; cards radius 16px, painéis/modais 18px; sombras suaves `0 8px 24px rgba(6,42,77,0.12)`; espaçamento base 4px.
+- Direção visual: fluido, espaçado, textos resumidos; seções brancas alternando com azul-marinho e amarelo; menu transparente sem fundo/bordas sobre o hero; elementos flutuantes com sombras e sobreposições; fotos reais livres de direitos autorais nas áreas fotográficas.
+- Logo aprovado em `assets/icon/` (P azul-marinho com carro em espaço negativo e rota azul; "Handy" azul-marinho + "Parking" amarelo). Não redesenhar sem pedido.
+
+## Convenções de trabalho (importantes)
+
+- **Conversa e explicações em português brasileiro**; **código em inglês** — nomes de variáveis, propriedades, tipos e valores sempre em inglês (ex.: `ownerId`, `codePrefix`, `accessNodeId`, `ParkingSpot`).
+- **Não instalar nada além do necessário.** Instalação crítica ou que precise de decisão: perguntar antes e só instalar após confirmação.
+- **Mudar só o que foi pedido.** Quando o escopo for delimitado ("não mexa em mais nada"), preservar todo o resto, inclusive originais e arquivos editados à mão pelo dono — edição manual dele é a fonte, não reescrever por cima.
+- Executar passo a passo, testando e conferindo cada passo antes de dizer que ficou pronto. Provas em `shared/check*.ts` devem continuar passando.
+- Parar e perguntar antes de: apagar arquivos, enviar algo para fora, gastar, publicar ou fazer commit/push.
+- Antes de ação destrutiva ou em massa, mostrar o plano com volumes e pedir confirmação.
+- Termo técnico novo: explicar em poucas palavras, sem jargão, de preferência com exemplo do HandyParking. Tamanho de resposta pedido é especificação, não aproximação.
+- Começar com dados fictícios (seed); regras de negócio explícitas e determinísticas para cadastro, disponibilidade, reserva, cancelamento e entrada.
+- Decisões ainda abertas (não presumir): ORM do PostgreSQL, autenticação dono × motorista, endpoints da API.
