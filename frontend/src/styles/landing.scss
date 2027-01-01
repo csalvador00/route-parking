@@ -979,6 +979,37 @@
 .owner-dashboard-row { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(6,42,77,0.08); font-size: 12px; color: $color-text-muted; }
 .owner-dashboard-row strong { color: $color-navy; }
 
+/* ---------- LP.7 Mapa final ---------- */
+.final-map { position: relative; overflow: hidden; background: linear-gradient(90deg, rgba(0,12,44,0.96) 0%, rgba(0,12,44,0.82) 34%, rgba(0,12,44,0.25) 62%, rgba(0,12,44,0.45) 100%), url('../assets/images/map-background.webp') center / cover; color: $color-white; }
+.final-map-content { @include container; position: relative; min-height: 420px; padding: 56px 0; zoom: 0.88; }
+.final-map-text { position: relative; z-index: 2; max-width: 380px; padding-top: 56px; }
+.final-map-title { margin: 0 0 24px; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.12; }
+.final-map-title span { display: block; color: $color-yellow; }
+.final-map-button { display: inline-block; padding: 11px 24px; border-radius: 999px; background: $color-yellow; color: $color-navy; font-size: 14px; font-weight: 800; text-decoration: none; }
+.final-map-area { position: absolute; inset: 0; }
+.final-map-route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.final-map-route path { fill: none; stroke: $color-yellow; stroke-width: 0.55; stroke-linecap: round; stroke-dasharray: 0.1 1.6; filter: drop-shadow(0 0 5px rgba(255,196,0,0.8)); }
+.final-map-spot { position: absolute; transform: translate(-50%, -100%); }
+.final-map-pin { display: grid; place-items: start center; width: 34px; height: 42px; padding-top: 7px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); box-shadow: 0 10px 18px rgba(0,0,0,0.45); }
+.final-map-pin img { width: 17px; height: 17px; object-fit: contain; transform: rotate(45deg); }
+.final-map-pin-yellow { background: $color-yellow; }
+.final-map-pin-wine { background: $color-wine; }
+.final-map-label { position: absolute; display: grid; gap: 1px; min-width: 138px; padding: 8px 11px; border: 1px solid rgba(255,255,255,0.28); border-radius: 10px; background: rgba(6,42,77,0.55); backdrop-filter: blur(8px); white-space: nowrap; }
+.final-map-label strong { font-size: 12px; }
+.final-map-label small { font-size: 11px; color: rgba(255,255,255,0.82); }
+.final-map-label-left { right: 42px; top: -8px; }
+.final-map-label-below { left: 50%; top: 48px; transform: translateX(-50%); }
+.final-map-label-below-right { left: -10px; top: 118px; }
+.final-map-route path { stroke-width: 0.85; stroke-dasharray: 0.1 2.1; }
+.final-map { background: linear-gradient(90deg, rgba(0,12,44,0.98) 0%, rgba(0,12,44,0.92) 30%, rgba(0,12,44,0.35) 55%, rgba(0,12,44,0.3) 100%), url('../assets/images/map-background.webp') center / cover; }
+
+/* LP.7 mapa com relevo, P centralizado, height maior */
+.final-map { background: linear-gradient(90deg, rgba(0,12,44,0.55) 0%, rgba(0,12,44,0.15) 38%, rgba(0,12,44,0) 60%), url('../assets/images/final-map-background.webp') center / cover; }
+.final-map-content { min-height: 580px; }
+.final-map-text { padding-top: 110px; }
+.final-map-pin { position: relative; display: block; width: 38px; height: 38px; padding: 0; border-radius: 50% 50% 50% 6px; transform: rotate(-45deg); }
+.final-map-pin img { position: absolute; left: 50%; top: 50%; width: 19px; height: 19px; object-fit: contain; transform: translate(-50%, -50%) rotate(45deg); }
+
 /* ---------- Responsivo básico (LP.9 refina) ---------- */
 @media (max-width: 960px) {
   .site-header {

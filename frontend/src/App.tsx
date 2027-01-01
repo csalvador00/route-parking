@@ -2,6 +2,7 @@ import { ArrivedGuide } from './components/ArrivedGuide/index.ts'
 import { BenefitsAbout } from './components/BenefitsAbout/index.ts'
 import { FeaturedLots } from './components/FeaturedLots/index.ts'
 import { Hero } from './components/Hero/index.ts'
+import { FinalMap } from './components/FinalMap/index.ts'
 import { OwnerCard } from './components/OwnerCard/index.ts'
 import { HowItWorks } from './components/HowItWorks/index.ts'
 import { SiteHeader } from './components/SiteHeader/index.ts'
@@ -19,6 +20,7 @@ function App() {
         <FeaturedLots />
         <BenefitsAbout />
         <OwnerCard />
+        <FinalMap />
       </main>
     </>
   )
