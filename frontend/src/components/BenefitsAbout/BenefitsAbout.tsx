@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import garageImage from '../../assets/images/bg-02.png'
 import heroImage from '../../assets/images/hero-parking.jpg'
 import navigationImage from '../../assets/images/visao-primeira-pessoa.webp'
@@ -39,8 +40,17 @@ const benefits = [
 ] as const
 
 export function BenefitsAbout() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setIsVisible(true); observer.disconnect() } }, { threshold: 0.2 })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
   return (
-    <section className="benefits-about" aria-labelledby="about-title">
+    <section ref={sectionRef} className={isVisible ? 'benefits-about is-visible' : 'benefits-about'} aria-labelledby="about-title">
       <div className="benefits-about-content">
         <div className="benefits-row">
           {benefits.map((benefit) => (

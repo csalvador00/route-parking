@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import defaultLogoSrc from '../../assets/icon/handyparking-horizontal-transparente.svg'
 
 export type SiteHeaderNavItem = {
@@ -26,14 +27,19 @@ export function SiteHeader({
   onNavigate,
   onReserve,
 }: SiteHeaderProps) {
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-    <header className="site-header">
+    <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
       <div className="site-header-brand">
-        <img
-          className="site-header-logo"
-          src={logoSrc}
-          alt="HandyParking"
-        />
+        <img className="site-header-logo" src={logoSrc} alt="HandyParking" />
       </div>
 
       <nav className="site-header-nav" aria-label="Principal">

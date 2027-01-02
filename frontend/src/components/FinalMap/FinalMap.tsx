@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import symbolNavy from '../../assets/icon/handyparking-simbolo.svg'
 import symbolWhite from '../../assets/icon/handyparking-simbolo-branco.svg'
 
@@ -24,8 +25,17 @@ function Pin({ tone }: { tone: string }) {
 }
 
 export function FinalMap() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setIsVisible(true); observer.disconnect() } }, { threshold: 0.2 })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
   return (
-    <section className="final-map" aria-labelledby="final-map-title">
+    <section ref={sectionRef} className={isVisible ? 'final-map is-visible' : 'final-map'} aria-labelledby="final-map-title">
       <div className="final-map-content">
         <div className="final-map-text">
           <h2 className="final-map-title" id="final-map-title">

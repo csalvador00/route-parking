@@ -1,5 +1,7 @@
+import { useEffect, useRef, useState } from 'react'
 import driverView from '../../assets/images/visao-primeira-pessoa.webp'
 import routeMap from '../../assets/images/rota-interna-nivel2.webp'
+import routeArrow from '../../assets/images/seta-rota.png'
 
 const benefits = [
   {
@@ -26,8 +28,31 @@ const benefits = [
 ]
 
 export function ArrivedGuide() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="arrived-guide" aria-labelledby="arrived-guide-title">
+    <section
+      ref={sectionRef}
+      className={isVisible ? 'arrived-guide is-visible' : 'arrived-guide'}
+      aria-labelledby="arrived-guide-title"
+    >
       <div className="arrived-guide-content">
         <div className="arrived-guide-panel">
           <div className="arrived-guide-text">
@@ -55,6 +80,20 @@ export function ArrivedGuide() {
           <div className="arrived-guide-visual">
             <div className="arrived-guide-map">
               <img src={routeMap} alt="Mapa da rota interna do estacionamento no Nível 2, da entrada até a sua vaga" />
+              {isVisible && (
+              <svg className="arrived-guide-route-line" viewBox="0 0 1000 690" preserveAspectRatio="none" aria-hidden="true">
+                <path pathLength="100" strokeDasharray="100" strokeDashoffset="100" d="M157 543 H255 Q285 543 285 500 V390 Q285 335 340 335 H720 Q765 335 765 290 V240">
+                  <animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" calcMode="linear" values="100;0;0;100" keyTimes="0;0.35;0.425;1" />
+                  <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.35;0.425;1" />
+                </path>
+                <image className="arrived-guide-route-arrow" href={routeArrow} x="-28" y="-19" width="36" height="37">
+                  <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;1;1;0;0" keyTimes="0;0.35;0.5;0.501;1" path="M157 543 H255 Q285 543 285 500 V390 Q285 335 340 335 H720 Q765 335 765 290 V240" />
+                  <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.35;0.425;1" />
+                </image>
+              </svg>
+              )}
+              <span className="arrived-guide-pin-pulse" aria-hidden="true" />
+              <span className="arrived-guide-spot-pulse" aria-hidden="true" />
             </div>
             <figure className="arrived-guide-view">
               <img src={driverView} alt="Visão do motorista seguindo a rota interna até a vaga" />

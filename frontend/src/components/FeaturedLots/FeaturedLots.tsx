@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import heroImage from '../../assets/images/hero-parking.jpg'
 import garageImage from '../../assets/images/bg-02.png'
 import mapImage from '../../assets/images/map-background.webp'
@@ -46,8 +47,17 @@ const lots = [
 ] as const
 
 export function FeaturedLots() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setIsVisible(true); observer.disconnect() } }, { threshold: 0.2 })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
   return (
-    <section className="featured-lots" aria-labelledby="featured-lots-title">
+    <section ref={sectionRef} className={isVisible ? 'featured-lots is-visible' : 'featured-lots'} aria-labelledby="featured-lots-title">
       <div className="featured-lots-content">
         <div className="featured-lots-header">
           <div>

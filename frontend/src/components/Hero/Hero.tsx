@@ -1,8 +1,9 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { HeroSearch } from '../HeroSearch/index.ts'
 import type { HeroSearchValues } from '../HeroSearch/index.ts'
 import { MapPreview } from '../MapPreview/index.ts'
 import { TrustBadges } from '../TrustBadges/index.ts'
+import heroVideo from '../../assets/images/hero-parking.mp4'
 
 export type HeroProps = {
   imageSrc?: string
@@ -20,14 +21,13 @@ export function Hero({
   onZoomOut,
 }: HeroProps) {
   const titleId = useId()
+  const [isSearchFocused, setIsSearchFocused] = useState(false)
   const mediaClassName = imageSrc ? 'hero-media' : 'hero-media hero-media-empty'
 
   return (
-    <section className="hero" aria-labelledby={titleId}>
+    <section className={isSearchFocused ? 'hero is-search-focused' : 'hero'} aria-labelledby={titleId}>
       <div className={mediaClassName}>
-        {imageSrc ? (
-          <img className="hero-image" src={imageSrc} alt={imageAlt} />
-        ) : null}
+        <video className="hero-image hero-video" src={heroVideo} poster={imageSrc} autoPlay muted loop playsInline aria-hidden="true" />
       </div>
 
       <div className="hero-content">
@@ -45,7 +45,9 @@ export function Hero({
           <MapPreview onZoomIn={onZoomIn} onZoomOut={onZoomOut} />
         </div>
 
-        <HeroSearch onSearch={onSearch} />
+        <div onFocus={() => setIsSearchFocused(true)} onBlur={() => setIsSearchFocused(false)}>
+          <HeroSearch onSearch={onSearch} />
+        </div>
         <TrustBadges />
       </div>
     </section>

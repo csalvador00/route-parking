@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import phoneSearch from '../../assets/images/celular-pesquisa-vaga.png'
 import qrExample from '../../assets/images/qr-reserva-exemplo.png'
 
@@ -62,8 +63,31 @@ const steps = [
 ] as const
 
 export function HowItWorks() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="how-it-works" aria-labelledby="how-it-works-title">
+    <section
+      ref={sectionRef}
+      className={isVisible ? 'how-it-works is-visible' : 'how-it-works'}
+      aria-labelledby="how-it-works-title"
+    >
       <div className="how-it-works-content">
         <header className="how-it-works-header">
           <p className="how-it-works-kicker">Como funciona:</p>
