@@ -50,7 +50,7 @@ export function BenefitsAbout() {
     return () => observer.disconnect()
   }, [])
   return (
-    <section ref={sectionRef} className={isVisible ? 'benefits-about is-visible' : 'benefits-about'} aria-labelledby="about-title">
+    <section id="beneficios" ref={sectionRef} className={isVisible ? 'benefits-about is-visible' : 'benefits-about'} aria-labelledby="about-title">
       <div className="benefits-about-content">
         <div className="benefits-row">
           {benefits.map((benefit) => (
@@ -62,7 +62,7 @@ export function BenefitsAbout() {
           ))}
         </div>
 
-        <div className="about-block">
+        <div className="about-block" id="sobre">
           <div className="about-collage">
             <img className="about-photo about-photo-main" src={garageImage} alt="" />
             <img className="about-photo about-photo-tall" src={navigationImage} alt="" />

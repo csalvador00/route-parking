@@ -35,7 +35,7 @@ export function FinalMap() {
     return () => observer.disconnect()
   }, [])
   return (
-    <section ref={sectionRef} className={isVisible ? 'final-map is-visible' : 'final-map'} aria-labelledby="final-map-title">
+    <section id="mapa" ref={sectionRef} className={isVisible ? 'final-map is-visible' : 'final-map'} aria-labelledby="final-map-title">
       <div className="final-map-content">
         <div className="final-map-text">
           <h2 className="final-map-title" id="final-map-title">

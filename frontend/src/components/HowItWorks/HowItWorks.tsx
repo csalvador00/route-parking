@@ -84,6 +84,7 @@ export function HowItWorks() {
 
   return (
     <section
+      id="reservar"
       ref={sectionRef}
       className={isVisible ? 'how-it-works is-visible' : 'how-it-works'}
       aria-labelledby="how-it-works-title"

@@ -57,7 +57,7 @@ export function FeaturedLots() {
     return () => observer.disconnect()
   }, [])
   return (
-    <section ref={sectionRef} className={isVisible ? 'featured-lots is-visible' : 'featured-lots'} aria-labelledby="featured-lots-title">
+    <section id="destaques" ref={sectionRef} className={isVisible ? 'featured-lots is-visible' : 'featured-lots'} aria-labelledby="featured-lots-title">
       <div className="featured-lots-content">
         <div className="featured-lots-header">
           <div>

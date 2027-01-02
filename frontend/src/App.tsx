@@ -7,6 +7,7 @@ import { OwnerCard } from './components/OwnerCard/index.ts'
 import { HowItWorks } from './components/HowItWorks/index.ts'
 import { SiteFooter } from './components/SiteFooter/index.ts'
 import { SiteHeader } from './components/SiteHeader/index.ts'
+import { SideNav } from './components/SideNav/index.ts'
 import heroImage from './assets/images/hero-parking.jpg'
 import logoWhite from './assets/icon/handyparking-horizontal-branco-transparente.svg'
 
@@ -14,6 +15,7 @@ function App() {
   return (
     <>
       <SiteHeader logoSrc={logoWhite} />
+      <SideNav />
       <main>
         <Hero imageSrc={heroImage} />
         <HowItWorks />

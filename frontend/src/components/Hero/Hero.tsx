@@ -25,7 +25,7 @@ export function Hero({
   const mediaClassName = imageSrc ? 'hero-media' : 'hero-media hero-media-empty'
 
   return (
-    <section className={isSearchFocused ? 'hero is-search-focused' : 'hero'} aria-labelledby={titleId}>
+    <section id="inicio" className={isSearchFocused ? 'hero is-search-focused' : 'hero'} aria-labelledby={titleId}>
       <div className={mediaClassName}>
         <video className="hero-image hero-video" src={heroVideo} poster={imageSrc} autoPlay muted loop playsInline aria-hidden="true" />
       </div>

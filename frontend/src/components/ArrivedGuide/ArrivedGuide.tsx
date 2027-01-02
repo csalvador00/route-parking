@@ -49,6 +49,7 @@ export function ArrivedGuide() {
 
   return (
     <section
+      id="chegou"
       ref={sectionRef}
       className={isVisible ? 'arrived-guide is-visible' : 'arrived-guide'}
       aria-labelledby="arrived-guide-title"
